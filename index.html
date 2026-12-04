@@ -228,10 +228,10 @@ th{font-family:Archivo,sans-serif;font-weight:800;background:var(--pan)}
 .ticket{background:#1d1d2b;color:#fff;border-radius:12px;padding:12px;font-size:15px}
 .ticket .tt{font:800 17px Archivo,sans-serif;margin:0 0 8px;color:#fff}
 .row{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(255,255,255,.15)}
-.row .day{flex:1}
+.row .day{flex:1;display:flex;flex-direction:column;line-height:1.3}
 .dot{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center}
 .dot svg{width:16px;height:16px}
-.lbl{font-size:13px;font-weight:700;white-space:nowrap}
+.lbl{font-size:13px;font-weight:700;margin-top:2px;overflow-wrap:anywhere}
 .verdict{margin-top:16px;padding:14px 16px;border-radius:12px;border:2px solid var(--line);background:var(--pan)}
 .verdict.win{border-color:var(--ok)}
 @media(max-width:760px){.fix{grid-template-columns:minmax(0,1fr)}}
@@ -480,9 +480,9 @@ $('#pairs').addEventListener('click',e=>{const b=e.target.closest('button[data-p
 const ICON={ok:c=>`<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" stroke="${c}" stroke-width="2.6" fill="none"/></svg>`,mid:c=>`<svg viewBox="0 0 16 16"><path d="M8 2.5v7" stroke="${c}" stroke-width="2.8"/><circle cx="8" cy="13" r="1.7" fill="${c}"/></svg>`,no:c=>`<svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="${c}" stroke-width="2.6"/></svg>`};
 const renderTicket=()=>{const ic=$('#tIcon').checked,tx=$('#tText').checked,lu=$('#tLum').checked,pa=$('#tPal').checked;
  const col=pa?(lu?{ok:'#08356b',mid:'#e8902a',no:'#ffe2cf'}:{ok:'#3a7bd5',mid:'#e0a040',no:'#d9622b'}):(lu?{ok:'#0f5c1f',mid:'#d98a1c',no:'#ffd0d0'}:{ok:'#3d9b3d',mid:'#d9902a',no:'#d63a2f'});
- const rows=[['Vendredi 20 h','ok','Disponible'],['Samedi 18 h','mid','Presque complet'],['Samedi 21 h','no','Complet']];
+ const rows=[['Vendredi 20\u00a0h','ok','Disponible'],['Samedi 18\u00a0h','mid','Presque complet'],['Samedi 21\u00a0h','no','Complet']];
  const shape=s=>s==='mid'?'border-radius:4px;transform:rotate(45deg)':s==='no'?'border-radius:4px':'';
- const t=`<div class="ticket"><p class="tt">Festival Lumière · billets</p>${rows.map(([d,s,l])=>`<div class="row"><span class="day">${d}</span>${tx?`<span class="lbl">${l}</span>`:''}<span class="dot" style="background:${col[s]};${ic?shape(s):''}"><span style="display:grid;${ic&&s==='mid'?'transform:rotate(-45deg)':''}">${ic?ICON[s](lum(h2l(col[s]))>0.3?'#111':'#fff'):''}</span></span></div>`).join('')}</div>`;
+ const t=`<div class="ticket"><p class="tt">Festival Lumière · billets</p>${rows.map(([d,s,l])=>`<div class="row"><span class="day"><span>${d}</span>${tx?`<span class="lbl">${l}</span>`:''}</span><span class="dot" style="background:${col[s]};${ic?shape(s):''}"><span style="display:grid;${ic&&s==='mid'?'transform:rotate(-45deg)':''}">${ic?ICON[s](lum(h2l(col[s]))>0.3?'#111':'#fff'):''}</span></span></div>`).join('')}</div>`;
  $('#views').innerHTML=['n','p','d','t','a'].map(k=>`<div class="view"><h4>${NAMES[k]}</h4><div style="filter:${k==='n'?'none':'url(#f-'+k+')'}">${t}</div></div>`).join('');
  const minD=Math.min(...['p','d','t','a'].flatMap(k=>[['ok','no'],['ok','mid'],['mid','no']].map(([a,b])=>dE(simL(col[a],k),simL(col[b],k)))));
  const coded=ic||tx,lumOk=minD>=0.1;let msg;
