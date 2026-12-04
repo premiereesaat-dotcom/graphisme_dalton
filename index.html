@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daltonisme et graphisme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, learning: lively but clear, for first-year graphic design students
+   IDEA the optician's colour-vision test plate and the printer's colour proof strip
+   PICTURE a live test plate + colour wheel, filtered through each type of colour blindness
+   COLOUR white ground, deep blue dominant, orange accent, yellow support (a CVD-safe trio)
+   TYPE Archivo 800 display + Atkinson Hyperlegible text (a face drawn for legibility)
+   LAYOUT laptop: title band then plate | wheel | controls; phone: title, plate, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1324);--ink:light-dark(#14161f,#eef0f7);--soft:light-dark(#4a5068,#b4bad0);--blue:light-dark(#1b3fa0,#86a6ff);--blueF:light-dark(#1b3fa0,#1d2f73);--org:light-dark(#d9630f,#ffa64d);--yel:light-dark(#fff3c4,#2a2a1a);--pan:light-dark(#f2f5ff,#171d36);--line:light-dark(#d5dbef,#2c3558);--ok:light-dark(#0b6bcb,#7fb8ff);--bad:light-dark(#b34700,#ffad66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px;margin-top:1.2em}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+p,li{max-width:70ch}a{color:var(--blue)}
+button{font:inherit;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer;font-weight:700}
+button:hover{background:var(--pan)}button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <filter id="cvd"><feColorMatrix id="cvdM" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter>
+  <filter id="f-p"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0 0.114503 0.786281 0.099216 0 0 -0.003882 -0.048116 1.051998 0 0 0 0 0 1 0"/></filter>
+  <filter id="f-d"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0 0.280085 0.672501 0.047413 0 0 -0.011820 0.042940 0.968881 0 0 0 0 0 1 0"/></filter>
+  <filter id="f-t"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0 -0.078411 0.930809 0.147602 0 0 0.004733 0.691367 0.303900 0 0 0 0 0 1 0"/></filter>
+  <filter id="f-a"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0"/></filter>
+ </defs>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--blueF);color:#fff}
+.top .scroll{display:flex;gap:4px;padding:6px max(5vw,16px);white-space:nowrap}
+.top a{color:#fff;text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:700;font-size:15px;flex:none}
+.top a:hover{background:rgba(255,255,255,.15)}
+.hero{background:var(--blueF);color:#fff;padding-bottom:0}
+.hero h1{font-size:clamp(34px,5.4vw,56px);margin-bottom:.25em}
+.hero .lead{font-size:18px;color:#dfe6ff;max-width:62ch;margin:0 0 20px}
+.lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);background:var(--bg);color:var(--ink);border-radius:20px 20px 0 0;padding:clamp(16px,3vw,32px)}
+.plates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.plates svg{width:100%;height:auto;display:block;transition:filter .25s}
+.cap{font-size:14px;color:var(--soft);text-align:center;margin:6px 0 0}
+.ctl h2{font-size:26px}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.modes button{flex:1 1 140px}
+.sev{display:grid;gap:4px;margin-bottom:14px}
+.sev label{font-weight:700}
+input[type=range]{width:100%;accent-color:var(--org);height:32px}
+.info{background:var(--pan);border-left:6px solid var(--org);border-radius:10px;padding:12px 16px}
+.info b{font-family:Archivo,sans-serif}
+@media(max-width:820px){.lab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav class="top" aria-label="Sommaire"><div class="scroll">
+ <a href="#labo">Simulateur</a><a href="#rappel">1. Vision normale</a><a href="#formes">2. Les formes</a><a href="#ex1">Exercice 1</a><a href="#ex2">Exercice 2</a><a href="#impact">3. Impact</a><a href="#ex3">Exercice 3</a><a href="#pratiques">4. Bonnes pratiques</a><a href="#ex4">Exercice 4</a><a href="#outils">5. Outils</a><a href="#tp">Travail pratique</a>
+</div></nav>
+
+<header class="band hero" id="labo"><div class="wrap">
+ <h1>Daltonisme et perception des couleurs</h1>
+ <p class="lead">Cours et exercices pour la première année de graphisme. Changez de vision ci-dessous : la planche de test et le cercle chromatique sont recalculés comme les percevrait une personne daltonienne.</p>
+ <div class="lab">
+  <div>
+   <div class="plates" id="plates">
+    <div><svg id="plate" viewBox="0 0 300 300" role="img" aria-label="Planche de test façon Ishihara : un nombre dessiné en points orangés sur un fond de points vert olive"></svg><p class="cap">Planche de test : quel nombre lisez-vous ?</p></div>
+    <div><svg id="wheel" viewBox="0 0 300 300" role="img" aria-label="Cercle chromatique en douze teintes"></svg><p class="cap">Cercle chromatique en douze teintes</p></div>
+   </div>
+  </div>
+  <div class="ctl">
+   <h2>Regardez avec d'autres yeux</h2>
+   <div class="modes" role="group" aria-label="Type de vision">
+    <button data-m="n" aria-pressed="true">Vision normale</button>
+    <button data-m="p" aria-pressed="false">Protanopie</button>
+    <button data-m="d" aria-pressed="false">Deutéranopie</button>
+    <button data-m="t" aria-pressed="false">Tritanopie</button>
+    <button data-m="a" aria-pressed="false">Achromatopsie</button>
+   </div>
+   <div class="sev"><label for="sev">Intensité : <span id="sevOut">100 % (absence du cône, « -anopie »)</span></label>
+    <input id="sev" type="range" min="0" max="100" value="100" step="5"></div>
+   <div class="info" id="modeInfo" aria-live="polite"></div>
+  </div>
+ </div>
+</div></header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.fig{position:relative;min-height:300px;background:var(--pan);border-radius:16px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.note{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="rappel"><div class="wrap two">
+ <div>
+  <h2>1. La vision normale repose sur trois types de cônes</h2>
+  <p>La vision normale, dite <b>trichromatique</b>, utilise trois types de cônes situés dans la rétine. Chacun réagit à une plage de longueurs d'onde, avec un maximum de sensibilité :</p>
+  <ul>
+   <li><b>S</b> (<i>short</i>, ondes courtes, « bleu ») : vers 420 nm</li>
+   <li><b>M</b> (<i>medium</i>, ondes moyennes, « vert ») : vers 530 nm</li>
+   <li><b>L</b> (<i>long</i>, ondes longues, « rouge ») : vers 560 nm</li>
+  </ul>
+  <p>Remarquez sur le graphique que les courbes M et L se chevauchent beaucoup : c'est pour cela qu'une anomalie de l'un de ces deux cônes brouille surtout les rouges, les verts, les orangés et les bruns.</p>
+  <p>La couleur que vous percevez naît de la <b>comparaison des signaux</b> de ces trois cônes par le cerveau. Un quatrième type de récepteur, les <b>bâtonnets</b>, sert à la vision nocturne et ne distingue pas les couleurs.</p>
+ </div>
+ <div>
+  <div class="fig" id="coneFig" style="min-height:320px"><svg id="cones" role="img" aria-label="Courbes de sensibilité des cônes S, M et L"></svg></div>
+  <div class="chips" role="group" aria-label="Désactiver un cône">
+   <button data-c="all" aria-pressed="true">Trois cônes</button>
+   <button data-c="L" aria-pressed="false">Sans L (protan)</button>
+   <button data-c="M" aria-pressed="false">Sans M (deutan)</button>
+   <button data-c="S" aria-pressed="false">Sans S (tritan)</button>
+  </div>
+  <p class="note">Courbes simplifiées à but pédagogique, d'après les maxima de sensibilité indiqués.</p>
+ </div>
+</div></section>
+
+<style>
+.tint{background:var(--yel)}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--bg)}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:Archivo,sans-serif;font-weight:800;background:var(--pan)}
+.tag{display:inline-block;font-weight:700;font-family:Archivo,sans-serif}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin-top:0}
+@media(max-width:760px){.cards3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700}}
+</style>
+<section class="band tint" id="formes"><div class="wrap">
+ <h2>2. Le daltonisme regroupe plusieurs anomalies très différentes</h2>
+ <p>Le mot <b>daltonisme</b> vient du chimiste anglais John Dalton, qui a décrit sa propre vision des couleurs en 1794 ; l'analyse ADN de son œil, conservé, a montré en 1995 qu'il était deutéranope. Les spécialistes parlent plutôt de <b>dyschromatopsie</b> ou de <b>déficience de la vision des couleurs</b>.</p>
+ <p>Les formes rouge-vert (protan et deutan) touchent environ <b>8 % des hommes</b> et <b>0,5 % des femmes</b> (chiffres pour les populations d'origine européenne). L'écart s'explique par la génétique : les gènes des cônes L et M sont sur le chromosome X. Les hommes n'ont qu'un X, une seule copie défectueuse suffit donc ; les femmes en ont deux. Les formes tritan et l'achromatopsie, elles, ne sont pas liées au chromosome X et touchent autant les femmes que les hommes.</p>
+
+ <div class="cards3">
+  <div class="card"><h3>Trichromatie anormale</h3><p>Les trois cônes sont présents, mais l'un réagit mal. Nom en <b>-anomalie</b>. C'est le cas le plus fréquent ; la gêne va de légère à forte.</p></div>
+  <div class="card"><h3>Dichromatie</h3><p>Un type de cône manque totalement. Nom en <b>-anopie</b>. La personne ne voit qu'avec deux cônes, et de nombreuses couleurs se confondent.</p></div>
+  <div class="card"><h3>Monochromatie</h3><p>Un seul type de cône, ou aucun. L'<b>achromatopsie</b> en est la forme complète : la personne voit en niveaux de gris.</p></div>
+ </div>
+
+ <h3>A. Les dyschromatopsies partielles</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Catégorie</th><th>Cône touché</th><th>Formes</th><th>Ce qui est perçu</th><th>Fréquence</th></tr></thead>
+  <tbody>
+   <tr><td><span class="tag">Protan</span><br>du grec <i>prôtos</i>, premier</td><td>L (« rouge »)</td><td>Protanomalie (sensibilité réduite) ou protanopie (absence)</td><td>Les rouges paraissent <b>plus sombres et ternes</b>. Confusions entre rouge, vert, orangé, brun et jaune-vert.</td><td>Environ 2 % des hommes</td></tr>
+   <tr><td><span class="tag">Deutan</span><br>du grec <i>deúteros</i>, deuxième</td><td>M (« vert »)</td><td>Deutéranomalie (sensibilité réduite) ou deutéranopie (absence)</td><td>Les verts et les rouges se confondent, ainsi que les bruns, les orangés et certains roses et gris. La luminosité des rouges est conservée.</td><td>Environ 6 % des hommes : la forme la plus répandue</td></tr>
+   <tr><td><span class="tag">Tritan</span><br>du grec <i>trítos</i>, troisième</td><td>S (« bleu »)</td><td>Tritanomalie (sensibilité réduite) ou tritanopie (absence)</td><td>Confusions entre <b>bleu et vert</b>, entre <b>jaune et violet ou rose</b> ; les jaunes paraissent pâles ou rosés.</td><td>Rare (de l'ordre de 1 personne sur 10 000), hommes et femmes</td></tr>
+  </tbody>
+ </table></div>
+
+ <h3>B. L'achromatopsie, ou daltonisme total</h3>
+ <p>Extrêmement rare (environ 1 naissance sur 30 000), elle correspond à des cônes absents ou qui ne fonctionnent pas. La personne voit le monde en <b>niveaux de gris</b>, avec ses seuls bâtonnets. Sa vision est souvent faible (acuité réduite) et très sensible à la lumière (photophobie). Pour vous, graphiste, cela signifie une chose : <b>seule la différence de luminosité</b> (clair / foncé) reste lisible.</p>
+</div></section>
+
+<style>
+.quiz{display:grid;gap:16px}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--pan)}
+.q p{margin:0 0 10px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{flex:1 1 200px;text-align:left;border-color:var(--line);color:var(--ink)}
+.opts button.good{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.opts button.wrong{border-color:var(--bad);border-style:dashed;color:var(--bad)}
+.fb{margin:10px 0 0;font-weight:400}
+.fb:empty{display:none}
+.score{font-family:Archivo,sans-serif;font-size:22px;font-weight:800;color:var(--blue);margin:14px 0}
+.mark{display:inline-flex;width:24px;height:24px;vertical-align:-6px;margin-right:6px}
+</style>
+<section class="band" id="ex1"><div class="wrap">
+ <h2>Exercice 1 : vérifiez vos connaissances</h2>
+ <p>Choisissez une réponse par question. L'explication s'affiche aussitôt.</p>
+ <div class="quiz" id="quiz"></div>
+ <div class="score" id="qScore" aria-live="polite"></div>
+ <button id="qReset">Recommencer le questionnaire</button>
+</div></section>
+
+<style>
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.pair{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.sw{display:flex;height:72px;border-radius:10px;overflow:hidden;margin-bottom:8px}
+.sw span{flex:1}
+.who{font-weight:700;margin:0 0 8px}
+.sim{display:none;margin-top:10px}
+.sim.on{display:block}
+.sim .sw{height:48px}
+.pair .opts button{flex:1 1 120px}
+</style>
+<section class="band tint" id="ex2"><div class="wrap">
+ <h2>Exercice 2 : ces deux couleurs se confondent-elles ?</h2>
+ <p>Pour chaque paire, imaginez la vision indiquée et répondez. La correction montre la paire simulée. Le verdict est calculé : deux couleurs sont considérées comme « confondues » quand leur écart simulé (OKLab) passe sous 0,07.</p>
+ <div class="pairs" id="pairs"></div>
+ <div class="score" id="pScore" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="impact"><div class="wrap two">
+ <div>
+  <h2>3. Une information codée par la seule couleur exclut une partie du public</h2>
+  <p>Pour un graphiste, l'enjeu est concret : sur une classe de 25 garçons, deux ou trois en moyenne ont une vision rouge-vert atypique. Voici les pièges les plus courants.</p>
+  <ol>
+   <li><b>Voyants et indicateurs d'état.</b> Un protanope ou un deutéranope peut confondre le voyant rouge (arrêt, erreur) et le voyant vert (marche, succès). Les feux tricolores contournent le problème par la <b>position</b> des feux : rouge en haut, vert en bas.</li>
+   <li><b>Cartes et graphiques.</b> Opposer deux séries de données en rouge et vert rend le graphique illisible pour beaucoup de personnes daltoniennes.</li>
+   <li><b>Sites web.</b> Un lien signalé uniquement par sa couleur, sans soulignement ni différence de luminosité suffisante, devient invisible.</li>
+   <li><b>Affiches.</b> Un titre rouge sur un fond vert de même luminosité disparaît, même si, pour vous, il « vibre ».</li>
+  </ol>
+ </div>
+ <div class="info" style="align-self:center">
+  <p><b>La règle d'or :</b> la couleur peut <i>renforcer</i> une information, mais elle ne doit jamais être le <i>seul</i> moyen de la transmettre.</p>
+  <p style="margin-bottom:0">Testez-la dans l'exercice 3 : réparez la billetterie jusqu'à ce qu'elle fonctionne pour toutes les formes de daltonisme.</p>
+ </div>
+</div></section>
+
+<style>
+.fix{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px;align-items:start}
+.toggles{display:grid;gap:10px}
+.toggles label{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-weight:700}
+.toggles input{width:22px;height:22px;accent-color:var(--blue);flex:none}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}
+.view h4{margin:0 0 6px;font:800 15px Archivo,sans-serif}
+.ticket{background:#1d1d2b;color:#fff;border-radius:12px;padding:12px;font-size:15px}
+.ticket .tt{font:800 17px Archivo,sans-serif;margin:0 0 8px;color:#fff}
+.row{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(255,255,255,.15)}
+.row .day{flex:1}
+.dot{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center}
+.dot svg{width:16px;height:16px}
+.lbl{font-size:13px;font-weight:700;white-space:nowrap}
+.verdict{margin-top:16px;padding:14px 16px;border-radius:12px;border:2px solid var(--line);background:var(--pan)}
+.verdict.win{border-color:var(--ok)}
+@media(max-width:760px){.fix{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tint" id="ex3"><div class="wrap">
+ <h2>Exercice 3 : réparez la billetterie du festival</h2>
+ <p>Les pastilles indiquent les places restantes : vert pour « disponible », orange pour « presque complet », rouge pour « complet ». Activez les corrections une à une et observez les cinq vues. Votre objectif : une billetterie lisible par tous.</p>
+ <div class="fix">
+  <div class="toggles">
+   <label><input type="checkbox" id="tIcon"> Ajouter une forme ou un symbole</label>
+   <label><input type="checkbox" id="tText"> Ajouter un libellé texte</label>
+   <label><input type="checkbox" id="tLum"> Différencier la luminosité</label>
+   <label><input type="checkbox" id="tPal"> Passer à une palette bleu / orange</label>
+  </div>
+  <div class="views" id="views"></div>
+ </div>
+ <div class="verdict" id="verdict" aria-live="polite"></div>
+</div></section>
+
+<style>
+.rules{counter-reset:r;display:grid;gap:16px;padding:0;list-style:none}
+.rules>li{background:var(--pan);border-radius:14px;padding:16px 18px;max-width:none}
+.rules h3{margin-top:0}
+.warn{border-left:6px solid var(--org);padding-left:12px}
+</style>
+<section class="band" id="pratiques"><div class="wrap">
+ <h2>4. Quatre bonnes pratiques rendent un visuel lisible par tous</h2>
+ <ol class="rules">
+  <li><h3>Ne transmettez jamais une information par la seule couleur</h3>
+   <ul><li>Ajoutez une <b>forme</b> : cercle, carré, triangle, croix.</li>
+   <li>Ajoutez un <b>symbole</b> ou une icône : coche, croix, point d'exclamation.</li>
+   <li>Ajoutez un <b>texte</b> ou une étiquette, ou jouez sur la <b>position</b>, les <b>motifs</b> (hachures, pointillés) et le <b>soulignement</b> des liens.</li></ul></li>
+  <li><h3>Jouez sur la luminosité et le contraste (clair / foncé)</h3>
+   <ul><li>Si vous devez utiliser du rouge et du vert, rendez l'un nettement plus clair ou plus foncé que l'autre. Une personne daltonienne peut ne pas voir la teinte, mais elle verra la différence de luminosité.</li>
+   <li>Pour le texte, visez un rapport de contraste d'au moins <b>4,5:1</b> (norme WCAG, niveau AA), et <b>3:1</b> pour les grands titres et les éléments graphiques.</li></ul></li>
+  <li><h3>Vérifiez en niveaux de gris, puis avec chaque simulation</h3>
+   <ul><li>Le passage en niveaux de gris montre exactement ce que voit une personne achromate : c'est un test indispensable.</li>
+   <li class="warn">Mais il ne suffit pas : chez un protan, les rouges paraissent plus sombres qu'en niveaux de gris. Un rouge et un vert bien distincts en gris peuvent donc se confondre chez lui. Testez toujours les quatre simulations : protanopie, deutéranopie, tritanopie et achromatopsie.</li></ul></li>
+  <li><h3>Choisissez des palettes adaptées</h3>
+   <ul><li>Le couple <b>bleu / orange</b> est le plus sûr. Il s'appuie sur l'axe bleu-jaune, que les protans et les deutans (les plus nombreux) perçoivent bien. Chez les tritans, cet axe est perturbé, mais un bleu et un orange de luminosités différentes restent distincts.</li>
+   <li class="warn">Pour un travail destiné à <b>toutes les formes</b>, évitez aussi les paires dangereuses pour les tritans : bleu / vert, jaune / violet, jaune / rose pâle. Et souvenez-vous que, pour un achromate, deux couleurs de même luminosité sont identiques, quelle que soit la palette.</li>
+   <li>Des palettes testées existent, par exemple celle d'Okabe et Ito : bleu #0072B2, orange #E69F00, vert bleuté #009E73, vermillon #D55E00, bleu ciel #56B4E9, rose violacé #CC79A7, jaune #F0E442.</li></ul></li>
+ </ol>
+</div></section>
+
+<style>
+.contrast{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start}
+.pick{display:grid;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pick label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.pick input[type=color]{width:72px;height:44px;border:1px solid var(--line);border-radius:8px;background:none;padding:2px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{flex:1 1 120px;font-size:15px}
+.cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.cbox{border-radius:12px;padding:16px 12px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line)}
+.cbox .big{font:800 22px/1.1 Archivo,sans-serif}
+.cbox .small{font-size:15px}
+.cmeta{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-top:6px}
+.pass{color:var(--ok)}.fail{color:var(--bad)}
+@media(max-width:760px){.contrast{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tint" id="ex4"><div class="wrap">
+ <h2>Exercice 4 : composez un texte lisible pour toutes les visions</h2>
+ <p>Choisissez une couleur de texte et une couleur de fond. Le rapport de contraste est recalculé pour chaque vision. Défi : trouvez une combinaison qui <b>contient du rouge et du vert</b> et atteint 4,5:1 dans les cinq vues.</p>
+ <div class="contrast">
+  <div class="pick">
+   <label for="cFg">Couleur du texte <input type="color" id="cFg" value="#d7191c"></label>
+   <label for="cBg">Couleur du fond <input type="color" id="cBg" value="#4a9c2d"></label>
+   <div class="presets">
+    <button data-p="#d7191c,#4a9c2d">Rouge sur vert</button>
+    <button data-p="#7a0d10,#b8e68f">Rouge foncé sur vert clair</button>
+    <button data-p="#1f3a93,#ffd400">Bleu nuit sur jaune</button>
+    <button data-p="#2a9d8f,#4c8fd0">Vert bleuté sur bleu</button>
+   </div>
+  </div>
+  <div>
+   <div class="cv" id="cv"></div>
+   <div class="verdict" id="cVerdict" aria-live="polite"></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.tools td:first-child{font-weight:700;white-space:nowrap}
+</style>
+<section class="band" id="outils"><div class="wrap">
+ <h2>5. Des simulateurs vous permettent de vérifier votre travail en continu</h2>
+ <p>Les simulateurs appliquent à une image ou à l'écran un calcul mathématique fondé sur la perte d'un type de cône (S, M ou L). Basculez souvent entre la vue normale et la vue simulée pour vérifier que les éléments essentiels (textes, données, indicateurs) restent distincts. Pour ce cours, testez systématiquement les <b>quatre</b> simulations.</p>
+ <h3>a. Logiciels et extensions</h3>
+ <div class="scroll"><table class="stack tools">
+  <thead><tr><th>Outil</th><th>Type</th><th>Ce qu'il fait</th><th>Intérêt</th></tr></thead>
+  <tbody>
+   <tr><td>Stark</td><td>Module pour Figma, Sketch et les navigateurs</td><td>Simule protanopie, deutéranopie, tritanopie ; vérifie le contraste (WCAG).</td><td>Intégré à vos outils de maquette, idéal en UX/UI. Certaines fonctions sont payantes.</td></tr>
+   <tr><td>Color Oracle</td><td>Application de bureau gratuite (Windows, Mac, Linux)</td><td>Applique un filtre sur tout l'écran : protanopie, deutéranopie, tritanopie, niveaux de gris.</td><td>Teste n'importe quel contenu sans exporter.</td></tr>
+   <tr><td>Sim Daltonism</td><td>Application gratuite pour Mac et iPhone</td><td>Fenêtre de prévisualisation déplaçable ; formes en -anopie et en -anomalie.</td><td>Pratique pour comparer et faire des captures.</td></tr>
+   <tr><td>Photoshop, Illustrator</td><td>Logiciels Adobe</td><td>Affichage &gt; Format d'épreuve &gt; Daltonisme (protanopie et deutéranopie seulement).</td><td>Déjà dans vos outils : complétez avec un autre simulateur pour la tritanopie.</td></tr>
+   <tr><td>GIMP, Inkscape</td><td>Logiciels libres</td><td>Filtres d'affichage de déficience de la vision des couleurs.</td><td>Gratuits, utilisables à la maison.</td></tr>
+  </tbody>
+ </table></div>
+ <h3>b. Outils en ligne et navigateurs</h3>
+ <div class="scroll"><table class="stack tools">
+  <thead><tr><th>Outil</th><th>Type</th><th>Ce qu'il fait</th><th>Intérêt</th></tr></thead>
+  <tbody>
+   <tr><td>Coblis</td><td>En ligne, image</td><td>Affiche une image importée selon les principaux types, dont l'achromatopsie.</td><td>Simple et rapide pour un logo, une affiche, un graphique.</td></tr>
+   <tr><td>Toptal Colorblind Filter</td><td>En ligne, site web</td><td>Affiche un site à partir de son adresse, avec un filtre appliqué.</td><td>Teste une interface complète.</td></tr>
+   <tr><td>WhoCanUse</td><td>En ligne, couleurs</td><td>Vérifie le contraste d'un texte sur un fond et montre qui peut le lire.</td><td>Contraste et simulation réunis, très pédagogique.</td></tr>
+   <tr><td>Adobe Color</td><td>En ligne, palettes</td><td>Outils d'accessibilité : signale les couleurs d'un thème qui se confondent.</td><td>Vérification dès le choix de la palette.</td></tr>
+   <tr><td>Chrome, Firefox</td><td>Outils de développement</td><td>Chrome : panneau « Rendering », émulation des déficiences visuelles. Firefox : inspecteur d'accessibilité, menu « Simuler ».</td><td>Gratuits, sans installation.</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<style>
+.tp{background:var(--blueF);color:#fff}
+.tp a{color:#fff}
+.tpg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.checks{background:var(--bg);color:var(--ink);border-radius:16px;padding:18px}
+.checks h3{margin-top:0}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checks input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue);flex:none}
+.bar{height:12px;background:var(--pan);border-radius:6px;overflow:hidden;margin:12px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--org);transition:width .3s}
+.tp li{max-width:62ch}
+@media(max-width:760px){.tpg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tp" id="tp"><div class="wrap tpg">
+ <div>
+  <h2>Travail pratique : rendre l'information accessible</h2>
+  <p><b>Objectif.</b> Vous présenterez deux affiches événementielles en couleur pour le même événement, avec le même contenu :</p>
+  <ul>
+   <li><b>Affiche A</b> : peu lisible pour une personne daltonienne.</li>
+   <li><b>Affiche B</b> : lisible par tous, pour les quatre formes étudiées (protan, deutan, tritan, achromatopsie).</li>
+  </ul>
+  <p><b>À rendre.</b> Les deux affiches, accompagnées pour chacune de ses quatre simulations (protanopie, deutéranopie, tritanopie, niveaux de gris), et d'une analyse qui explique ce que perçoit chaque personne et justifie chacun de vos choix : palette, contrastes, formes, symboles, textes.</p>
+  <p><b>Méthode conseillée.</b> Concevez d'abord l'affiche B en niveaux de gris : si tout est lisible, ajoutez la couleur, puis vérifiez les quatre simulations à chaque étape.</p>
+ </div>
+ <div class="checks">
+  <h3>Avant de rendre l'affiche B, vérifiez :</h3>
+  <div id="checks"></div>
+  <div class="bar"><i id="cBar"></i></div>
+  <p class="note" id="cCount" style="margin:0"></p>
+ </div>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap note">
+ Simulations calculées avec les matrices de Machado, Oliveira et Fernandes (2009) ; l'intensité intermédiaire est une approximation. Une simulation donne une idée de la perception moyenne : chaque personne daltonienne voit un peu différemment.
+</div></footer>
+
+<script>
+{
+const MAT={p:[[0.152286,1.052583,-0.204868],[0.114503,0.786281,0.099216],[-0.003882,-0.048116,1.051998]],
+d:[[0.367322,0.860646,-0.227968],[0.280085,0.672501,0.047413],[-0.011820,0.042940,0.968881]],
+t:[[1.255528,-0.076749,-0.178779],[-0.078411,0.930809,0.147602],[0.004733,0.691367,0.303900]],
+a:[[0.2126,0.7152,0.0722],[0.2126,0.7152,0.0722],[0.2126,0.7152,0.0722]],
+n:[[1,0,0],[0,1,0],[0,0,1]]};
+const WHO={p:'protanope',d:'deutéranope',t:'tritanope',a:'achromate'};
+const NAMES={n:'Vision normale',p:'Protanopie',d:'Deutéranopie',t:'Tritanopie',a:'Achromatopsie'};
+const lin=c=>{c/=255;return c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4};
+const unlin=c=>{c=Math.max(0,Math.min(1,c));return Math.round(255*(c<=0.0031308?12.92*c:1.055*c**(1/2.4)-0.055))};
+const h2l=h=>[1,3,5].map(i=>lin(parseInt(h.slice(i,i+2),16)));
+const simL=(h,k)=>{const l=h2l(h),m=MAT[k];return m.map(r=>Math.max(0,Math.min(1,r[0]*l[0]+r[1]*l[1]+r[2]*l[2])))};
+const l2h=l=>'#'+l.map(v=>unlin(v).toString(16).padStart(2,'0')).join('');
+const simH=(h,k)=>l2h(simL(h,k));
+const lum=l=>0.2126*l[0]+0.7152*l[1]+0.0722*l[2];
+const ratio=(a,b)=>{const x=lum(a)+0.05,y=lum(b)+0.05;return Math.max(x,y)/Math.min(x,y)};
+const oklab=([r,g,b])=>{let L=Math.cbrt(0.4122214708*r+0.5363325363*g+0.0514459929*b),M=Math.cbrt(0.2119034982*r+0.6806995451*g+0.1073969566*b),S=Math.cbrt(0.0883024619*r+0.2817188376*g+0.6299787005*b);return[0.2104542553*L+0.7936177850*M-0.0040720468*S,1.9779984951*L-2.4285922050*M+0.4505937099*S,0.0259040371*L+0.7827717662*M-0.8086757660*S]};
+const dE=(a,b)=>Math.hypot(...oklab(a).map((v,i)=>v-oklab(b)[i]));
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const fmt=n=>n.toFixed(1).replace('.',',');
+
+/* ---- Hero: plate + wheel ---- */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const cv=document.createElement('canvas');cv.width=cv.height=300;const cx=cv.getContext('2d');
+cx.fillStyle='#000';cx.font='800 150px Archivo, Arial, sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('74',150,158);
+const px=cx.getImageData(0,0,300,300).data;
+const fig=['#d9824b','#e39459','#cf7744','#e0895e'],gro=['#9aa24f','#a9ab5c','#8e9a49','#b0a865','#97a556'];
+let dots='',placed=[];
+for(let i=0;i<4200&&placed.length<720;i++){const r=3+rnd()*7,a=rnd()*Math.PI*2,d=Math.sqrt(rnd())*(140-r),x=150+Math.cos(a)*d,y=150+Math.sin(a)*d;
+ if(placed.some(p=>Math.hypot(p[0]-x,p[1]-y)<p[2]+r+1))continue;placed.push([x,y,r]);
+ const inF=px[(Math.round(y)*300+Math.round(x))*4+3]>100,pal=inF?fig:gro;
+ dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${pal[Math.floor(rnd()*pal.length)]}"/>`}
+$('#plate').innerHTML=`<circle cx="150" cy="150" r="148" fill="#f4efe4"/>`+dots;
+const hues=['#e6194b','#f58231','#ffe119','#bfef45','#3cb44b','#2fbf8f','#42d4f4','#4363d8','#3a1fb0','#911eb4','#f032e6','#e6407f'];
+let w='';hues.forEach((c,i)=>{const a0=(i/12)*2*Math.PI-Math.PI/2,a1=((i+1)/12)*2*Math.PI-Math.PI/2,R=145,r=62;
+ const p=(a,rr)=>`${(150+rr*Math.cos(a)).toFixed(1)},${(150+rr*Math.sin(a)).toFixed(1)}`;
+ w+=`<path d="M${p(a0,r)} L${p(a0,R)} A${R} ${R} 0 0 1 ${p(a1,R)} L${p(a1,r)} A${r} ${r} 0 0 0 ${p(a0,r)}Z" fill="${c}"/>`});
+$('#wheel').innerHTML=w+`<circle cx="150" cy="150" r="58" fill="#777"/><circle cx="150" cy="150" r="36" fill="#fff"/><circle cx="150" cy="150" r="16" fill="#111"/>`;
+const INFO={n:'<b>Vision normale.</b> Vous devriez lire le nombre 74 sur la planche, et voir douze teintes distinctes sur le cercle.',
+p:'<b>Protanopie</b> (cône L absent). Le 74 disparaît dans le fond. Sur le cercle, les rouges s\'assombrissent et rouges, orangés, jaunes et verts glissent vers des jaunes-bruns.',
+d:'<b>Deutéranopie</b> (cône M absent). Le 74 disparaît aussi. Rouges et verts deviennent des jaunes-bruns proches, mais les rouges gardent leur luminosité.',
+t:'<b>Tritanopie</b> (cône S absent). Le 74 reste lisible : ce test vise les formes rouge-vert. En revanche, bleus et verts se rapprochent, et le jaune vire au rose pâle.',
+a:'<b>Achromatopsie</b>. Plus aucune teinte : seule la luminosité compte. Le 74 disparaît, car points orangés et points verts ont été choisis de même luminosité.'};
+let mode='n';
+const applyMode=()=>{const s=+$('#sev').value/100,m=MAT[mode],I=MAT.n;
+ const v=[0,1,2].map(r=>[0,1,2].map(c=>(I[r][c]*(1-s)+m[r][c]*s).toFixed(4)).join(' ')+' 0 0').join(' ')+' 0 0 0 1 0';
+ $('#cvdM').setAttribute('values',v);$$('#plates svg').forEach(e=>e.style.filter=mode==='n'?'none':'url(#cvd)');
+ const pct=Math.round(s*100);
+ $('#sevOut').textContent=mode==='n'?'sans objet en vision normale':mode==='a'?pct+' %':pct===100?'100 % (absence du cône, « -anopie »)':pct+' % (sensibilité réduite, « -anomalie »)';
+ $('#sev').disabled=mode==='n';
+ $('#modeInfo').innerHTML=INFO[mode]+(mode!=='n'&&mode!=='a'&&s<1?' Avec une intensité réduite, vous simulez la forme en « -anomalie », la plus fréquente.':'')};
+$$('.modes button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;$$('.modes button').forEach(x=>x.setAttribute('aria-pressed',x===b));applyMode()}));
+$('#sev').addEventListener('input',applyMode);applyMode();
+
+/* ---- Cone curves ---- */
+const coneS=$('#cones');let off='all';
+const CONES=[{k:'S',pk:420,w:32,c:'#3b5bdb'},{k:'M',pk:530,w:48,c:'#2f9e44'},{k:'L',pk:560,w:52,c:'#e8590c'}];
+const drawCones=()=>{const W=coneS.clientWidth,H=coneS.clientHeight,m={l:20,r:16,t:26,b:40},x=n=>m.l+(n-380)/(700-380)*(W-m.l-m.r),y=v=>H-m.b-v*(H-m.t-m.b);
+ let g=`<rect x="${m.l}" y="${H-m.b+6}" width="${W-m.l-m.r}" height="10" fill="url(#spec)" rx="3"/><defs><linearGradient id="spec"><stop offset="0" stop-color="#6a00ff"/><stop offset=".25" stop-color="#0050ff"/><stop offset=".45" stop-color="#00c060"/><stop offset=".62" stop-color="#e8e000"/><stop offset=".8" stop-color="#ff7000"/><stop offset="1" stop-color="#c00000"/></linearGradient></defs>`;
+ const step=W<520?100:50;for(let n=400;n<=700;n+=step)g+=`<text x="${x(n)}" y="${H-8}" text-anchor="middle" font-size="13" fill="currentColor">${n} nm</text>`;
+ CONES.forEach(c=>{let d='';for(let n=380;n<=700;n+=4)d+=(n===380?'M':'L')+x(n).toFixed(1)+','+y(Math.exp(-(((n-c.pk)/c.w)**2)/2)).toFixed(1);
+  const gone=off===c.k;g+=`<path d="${d}" fill="none" stroke="${c.c}" stroke-width="${gone?2:4}" stroke-dasharray="${gone?'6 6':''}" opacity="${gone?.35:1}"/><text x="${x(c.pk)}" y="${m.t-8}" text-anchor="middle" font-weight="700" font-size="15" fill="${c.c}" opacity="${gone?.4:1}">${c.k} ${c.pk}${gone?' absent':''}</text>`});
+ coneS.innerHTML=g};
+const roC=new ResizeObserver(drawCones);roC.observe(coneS);
+$$('[data-c]').forEach(b=>b.addEventListener('click',()=>{off=b.dataset.c;$$('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCones()}));
+
+/* ---- Quiz ---- */
+const MARK_OK='<svg class="mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6 12.5l4 4 8-9" stroke="var(--bg)" stroke-width="3" fill="none"/></svg>';
+const MARK_NO='<svg class="mark" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="4" fill="currentColor"/><path d="M7 7l10 10M17 7L7 17" stroke="var(--bg)" stroke-width="3"/></svg>';
+const Q=[
+ ['Quel cône est absent chez une personne deutéranope ?',['Le cône S','Le cône M','Le cône L'],1,'Deutan vient du grec deúteros, « deuxième » : le cône M (ondes moyennes) est touché.'],
+ ['Quelle forme de daltonisme est la plus répandue ?',['Protan','Deutan','Tritan','Achromatopsie'],1,'Les formes deutan concernent environ 6 % des hommes, surtout la deutéranomalie.'],
+ ['Pourquoi les hommes sont-ils plus touchés par le daltonisme rouge-vert ?',['Leur rétine compte moins de cônes','Les gènes des cônes L et M sont sur le chromosome X','Ils regardent plus d\'écrans'],1,'Les hommes n\'ont qu\'un chromosome X : une seule copie défectueuse suffit.'],
+ ['Que signifie la terminaison « -anomalie », comme dans protanomalie ?',['Le cône est absent','Le cône est présent mais fonctionne mal','Tous les cônes sont absents'],1,'« -anomalie » : sensibilité réduite. « -anopie » : absence du cône.'],
+ ['Chez une personne protan, comment apparaît un rouge vif ?',['Plus lumineux','Plus sombre et terne','Bleu'],1,'Sans cône L efficace, le rouge envoie peu de signal : il paraît sombre. C\'est pourquoi le test en niveaux de gris ne suffit pas.'],
+ ['Pour une affiche lisible par une personne achromate, de quoi devez-vous vous assurer ?',['D\'utiliser du bleu et de l\'orange','D\'avoir des différences de luminosité suffisantes','D\'éviter le noir'],1,'L\'achromate voit en niveaux de gris : seule la luminosité distingue les éléments.'],
+ ['Quelle paire est risquée pour une personne tritan ?',['Bleu et vert','Rouge foncé et vert clair','Noir et blanc'],0,'Les tritans confondent le bleu et le vert, ainsi que le jaune et le violet.']];
+const qState=Q.map(()=>null);
+const renderQuiz=()=>{$('#quiz').innerHTML=Q.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>{const s=qState[i];let c='';if(s!==null){if(j===q[2])c='good';else if(j===s)c='wrong'}return`<button data-q="${i}" data-o="${j}" class="${c}" ${s!==null?'disabled':''}>${c==='good'?MARK_OK:c==='wrong'?MARK_NO:''}${o}</button>`}).join('')}</div><p class="fb">${qState[i]===null?'':(qState[i]===q[2]?'Exact. ':'Pas tout à fait. ')+q[3]}</p></div>`).join('');
+ const done=qState.filter(s=>s!==null).length,ok=qState.filter((s,i)=>s===Q[i][2]).length;
+ $('#qScore').textContent=done?`Score : ${ok} / ${Q.length}`+(done===Q.length?(ok===Q.length?' — parfait !':' — relisez la partie 2 pour les points manqués.'):''):''};
+$('#quiz').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;qState[+b.dataset.q]=+b.dataset.o;renderQuiz()});
+$('#qReset').addEventListener('click',()=>{qState.fill(null);renderQuiz()});renderQuiz();
+
+/* ---- Pairs ---- */
+const P=[['#c0392b','#2e7d32','d'],['#c0392b','#2e7d32','t'],['#2a9d8f','#4c8fd0','t'],['#e67e22','#27ae60','a'],['#0072b2','#e69f00','p'],['#e86a92','#9aa0a6','d'],['#a6611a','#4d9221','d'],['#0072b2','#e69f00','a']];
+const pAns=P.map(()=>null);
+const renderPairs=()=>{$('#pairs').innerHTML=P.map(([a,b,k],i)=>{const conf=dE(simL(a,k),simL(b,k))<0.07,s=pAns[i];const fb=s===null?'':(s===conf?'Bonne réponse. ':'Raté. ')+(conf?'Elles se confondent ':'Elles restent distinctes ')+'en '+NAMES[k].toLowerCase()+' (écart '+fmt(dE(simL(a,k),simL(b,k))*100)+' sur 100).';
+ return`<div class="pair"><p class="who">${i+1}. Vue par une personne : ${WHO[k]}</p><div class="sw" aria-label="Paire en vision normale"><span style="background:${a}"></span><span style="background:${b}"></span></div>
+ <div class="opts">${[['Confondues',true],['Distinctes',false]].map(([t,v])=>{let c='';if(s!==null){if(v===conf)c='good';else if(v===s)c='wrong'}return`<button data-pi="${i}" data-v="${v}" class="${c}" ${s!==null?'disabled':''}>${c==='good'?MARK_OK:c==='wrong'?MARK_NO:''}${t}</button>`}).join('')}</div>
+ <div class="sim ${s!==null?'on':''}"><p class="note" style="margin:0 0 4px">Simulation :</p><div class="sw"><span style="background:${simH(a,k)}"></span><span style="background:${simH(b,k)}"></span></div><p class="fb" style="margin:0">${fb}</p></div></div>`}).join('');
+ const done=pAns.filter(s=>s!==null).length,ok=pAns.filter((s,i)=>s!==null&&s===(dE(simL(P[i][0],P[i][2]),simL(P[i][1],P[i][2]))<0.07)).length;
+ $('#pScore').textContent=done?`Score : ${ok} / ${P.length}`:''};
+$('#pairs').addEventListener('click',e=>{const b=e.target.closest('button[data-pi]');if(!b)return;pAns[+b.dataset.pi]=b.dataset.v==='true';renderPairs()});renderPairs();
+
+/* ---- Ticket fixer ---- */
+const ICON={ok:c=>`<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" stroke="${c}" stroke-width="2.6" fill="none"/></svg>`,mid:c=>`<svg viewBox="0 0 16 16"><path d="M8 2.5v7" stroke="${c}" stroke-width="2.8"/><circle cx="8" cy="13" r="1.7" fill="${c}"/></svg>`,no:c=>`<svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="${c}" stroke-width="2.6"/></svg>`};
+const renderTicket=()=>{const ic=$('#tIcon').checked,tx=$('#tText').checked,lu=$('#tLum').checked,pa=$('#tPal').checked;
+ const col=pa?(lu?{ok:'#08356b',mid:'#e8902a',no:'#ffe2cf'}:{ok:'#3a7bd5',mid:'#e0a040',no:'#d9622b'}):(lu?{ok:'#0f5c1f',mid:'#d98a1c',no:'#ffd0d0'}:{ok:'#3d9b3d',mid:'#d9902a',no:'#d63a2f'});
+ const rows=[['Vendredi 20 h','ok','Disponible'],['Samedi 18 h','mid','Presque complet'],['Samedi 21 h','no','Complet']];
+ const shape=s=>s==='mid'?'border-radius:4px;transform:rotate(45deg)':s==='no'?'border-radius:4px':'';
+ const t=`<div class="ticket"><p class="tt">Festival Lumière · billets</p>${rows.map(([d,s,l])=>`<div class="row"><span class="day">${d}</span>${tx?`<span class="lbl">${l}</span>`:''}<span class="dot" style="background:${col[s]};${ic?shape(s):''}"><span style="display:grid;${ic&&s==='mid'?'transform:rotate(-45deg)':''}">${ic?ICON[s](lum(h2l(col[s]))>0.3?'#111':'#fff'):''}</span></span></div>`).join('')}</div>`;
+ $('#views').innerHTML=['n','p','d','t','a'].map(k=>`<div class="view"><h4>${NAMES[k]}</h4><div style="filter:${k==='n'?'none':'url(#f-'+k+')'}">${t}</div></div>`).join('');
+ const minD=Math.min(...['p','d','t','a'].flatMap(k=>[['ok','no'],['ok','mid'],['mid','no']].map(([a,b])=>dE(simL(col[a],k),simL(col[b],k)))));
+ const coded=ic||tx,lumOk=minD>=0.1;let msg;
+ if(coded&&lumOk)msg='<b>Réussi.</b> L\'état est donné par une forme ou un texte, et les pastilles restent distinctes dans les cinq vues. Votre billetterie est lisible par tous.';
+ else if(coded)msg='<b>Presque.</b> L\'information ne repose plus sur la seule couleur, mais certaines pastilles se ressemblent encore dans une simulation (écart minimal '+fmt(minD*100)+' sur 100). Différenciez la luminosité.';
+ else if(lumOk)msg='<b>Mieux, mais pas suffisant.</b> Les pastilles se distinguent, mais il faut connaître le code couleur pour comprendre. Ajoutez une forme, un symbole ou un texte.';
+ else msg='<b>Billetterie illisible</b> pour une partie du public : comparez les pastilles « Disponible » et « Complet » en protanopie et en deutéranopie. Activez des corrections.';
+ $('#verdict').innerHTML=msg;$('#verdict').classList.toggle('win',coded&&lumOk)};
+$$('#ex3 input').forEach(i=>i.addEventListener('change',renderTicket));renderTicket();
+
+/* ---- Contrast lab ---- */
+const renderC=()=>{const fg=$('#cFg').value,bg=$('#cBg').value;let all=true;
+ $('#cv').innerHTML=['n','p','d','t','a'].map(k=>{const r=ratio(simL(fg,k),simL(bg,k)),ok=r>=4.5;if(!ok)all=false;
+  return`<div><div class="cbox" style="background:${simH(bg,k)};color:${simH(fg,k)}"><span class="big">Concert gratuit</span><span class="small">Samedi 20 h, place du marché</span></div><div class="cmeta"><span>${NAMES[k]}</span><span class="${ok?'pass':'fail'}">${fmt(r)}:1 ${ok?'réussi':'insuffisant'}</span></div></div>`}).join('');
+ const hasRG=(h=>{const[r,g,b]=h2l(h);return r>g*1.6&&r>b*1.6})(fg)&&(h=>{const[r,g,b]=h2l(h);return g>r*1.3&&g>b*1.3})(bg)||(h=>{const[r,g,b]=h2l(h);return r>g*1.6&&r>b*1.6})(bg)&&(h=>{const[r,g,b]=h2l(h);return g>r*1.3&&g>b*1.3})(fg);
+ $('#cVerdict').innerHTML=all?(hasRG?'<b>Défi relevé.</b> Rouge et vert, mais avec un fort écart de luminosité : lisible dans les cinq vues.':'<b>Lisible dans les cinq vues.</b> Pour relever le défi, utilisez maintenant un rouge et un vert.'):'<b>Pas encore.</b> Au moins une vision descend sous 4,5:1. Éclaircissez l\'une des deux couleurs et foncez l\'autre.';
+ $('#cVerdict').classList.toggle('win',all)};
+['#cFg','#cBg'].forEach(s=>$(s).addEventListener('input',renderC));
+$$('[data-p]').forEach(b=>b.addEventListener('click',()=>{const[f,g]=b.dataset.p.split(',');$('#cFg').value=f;$('#cBg').value=g;renderC()}));renderC();
+
+/* ---- Checklist ---- */
+const CK=['Aucune information ne repose sur la seule couleur','Le texte atteint 4,5:1 de contraste, les grands titres 3:1','L\'affiche est lisible en niveaux de gris (achromatopsie)','Simulation protanopie vérifiée : les rouges assombris restent lisibles','Simulation deutéranopie vérifiée : pas de confusion rouge / vert / brun','Simulation tritanopie vérifiée : pas de confusion bleu / vert ni jaune / violet','L\'analyse justifie chaque choix de couleur, de forme et de texte'];
+let ck=[];try{ck=JSON.parse(localStorage.getItem('dalto-ck')||'[]')}catch(e){ck=[]}
+const renderCk=()=>{$('#checks').innerHTML=CK.map((c,i)=>`<label><input type="checkbox" id="ck${i}" data-k="${i}" ${ck[i]?'checked':''}><span>${c}</span></label>`).join('');
+ const n=CK.filter((c,i)=>ck[i]).length;$('#cBar').style.width=(n/CK.length*100)+'%';$('#cCount').textContent=`${n} point${n>1?'s':''} vérifié${n>1?'s':''} sur ${CK.length}`};
+$('#checks').addEventListener('change',e=>{const k=e.target.dataset.k;if(k===undefined)return;ck[k]=e.target.checked;try{localStorage.setItem('dalto-ck',JSON.stringify(ck))}catch(err){}renderCk()});renderCk();
+}
+</script>
+</body>
+</html>
